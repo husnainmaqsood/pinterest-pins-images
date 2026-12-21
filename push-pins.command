@@ -7,7 +7,7 @@ REPO_RAW="https://raw.githubusercontent.com/husnainmaqsood/pinterest-pins-images
 git pull --quiet --rebase origin main 2>/dev/null
 
 # Stage only new/changed images
-git add -- '*.png' '*.jpg' '*.jpeg' '*.webp' '*.gif' '*.PNG' '*.JPG' '*.JPEG' '*.WEBP' '*.GIF' 2>/dev/null
+git ls-files -z -o -m --exclude-standard | grep -zEi '\.(png|jpe?g|webp|gif)$' | xargs -0 git add --
 NEW=$(git diff --cached --name-only --diff-filter=A)
 
 if [ -z "$(git diff --cached --name-only)" ]; then
